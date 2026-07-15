@@ -1,0 +1,24 @@
+{
+  "strategy": "quick_tune_annealed",
+  "start": "best_095.pt",
+  "iters": 50,
+  "restarts": 1,
+  "initial_step": 0.02,
+  "final_step": 0.005,
+  "temp_start": 0.003,
+  "temp_end": 0.0005,
+  "lambda_consistency": 0.05,
+  "eval_texts": [
+    "Please confirm your order number after the beep.",
+    "The total for this month comes to one thousand two hundred and forty five rupees.",
+    "I will call you back tomorrow at three thirty."
+  ],
+  "active_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ]
+}

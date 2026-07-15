@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment (1.5GB, never commit)
+tts_handout/.venv/
+
+# Given/third-party assets (347MB incl. a 313MB model file that exceeds
+# GitHub's 100MB limit) -- per PLAN.md this is "given", not submitted.
+# Obtain via tts_handout/starter/setup_env.py.
+tts_handout/kokoro_assets/
+
+# OS cruft
+.DS_Store
+Thumbs.db

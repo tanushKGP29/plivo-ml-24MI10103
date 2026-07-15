@@ -1,0 +1,11 @@
+{
+  "fitness": 0.66657,
+  "timestamp": "2026-07-15T15:14:09.145524",
+  "breakdown": {
+    "fitness": 0.66657,
+    "sim_to_target": 0.62225,
+    "self_consistency": 0.88637,
+    "artifact_penalty": 0.0,
+    "intelligibility_risk": 0.0
+  }
+}

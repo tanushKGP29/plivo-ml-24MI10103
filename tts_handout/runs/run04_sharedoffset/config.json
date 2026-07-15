@@ -1,0 +1,12 @@
+{
+  "strategy": "shared_256d_offset_annealed",
+  "start": "runs/run02_annealed/best_095.pt",
+  "search_seconds": 300,
+  "iters": 82,
+  "accepted": 32,
+  "eval_texts": [
+    "Please confirm your order number after the beep.",
+    "The total for this month comes to one thousand two hundred and forty five rupees.",
+    "I will call you back tomorrow at three thirty."
+  ]
+}

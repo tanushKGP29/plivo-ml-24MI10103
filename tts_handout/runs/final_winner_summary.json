@@ -1,0 +1,43 @@
+{
+  "winner": "run04_sharedoffset_best",
+  "winner_path": "/mnt/c/Users/tbado/OneDrive/Desktop/Tech/Python/Plivo/tts_handout/runs/run04_sharedoffset/best.pt",
+  "heldout_results": {
+    "run01_blend": {
+      "path": "/mnt/c/Users/tbado/OneDrive/Desktop/Tech/Python/Plivo/tts_handout/blend_best.pt",
+      "passed": true,
+      "sim_to_target": 0.59002,
+      "self_consistency": 0.92873,
+      "artifact_penalty": 0.0,
+      "intelligibility_risk": 0.0,
+      "gate_passed": true
+    },
+    "run02_annealed_best095": {
+      "path": "/mnt/c/Users/tbado/OneDrive/Desktop/Tech/Python/Plivo/tts_handout/runs/run02_annealed/best_095.pt",
+      "passed": true,
+      "sim_to_target": 0.59871,
+      "self_consistency": 0.90833,
+      "artifact_penalty": 0.0,
+      "intelligibility_risk": 0.0,
+      "gate_passed": true
+    },
+    "run03_quicktune_best": {
+      "path": "/mnt/c/Users/tbado/OneDrive/Desktop/Tech/Python/Plivo/tts_handout/runs/run03_quicktune/best.pt",
+      "passed": true,
+      "sim_to_target": 0.5968,
+      "self_consistency": 0.92271,
+      "artifact_penalty": 0.0,
+      "intelligibility_risk": 0.0,
+      "gate_passed": true
+    },
+    "run04_sharedoffset_best": {
+      "path": "/mnt/c/Users/tbado/OneDrive/Desktop/Tech/Python/Plivo/tts_handout/runs/run04_sharedoffset/best.pt",
+      "passed": true,
+      "sim_to_target": 0.63592,
+      "self_consistency": 0.94917,
+      "artifact_penalty": 0.0,
+      "intelligibility_risk": 0.0,
+      "gate_passed": true
+    }
+  },
+  "timestamp": "2026-07-15T15:52:10.152532"
+}

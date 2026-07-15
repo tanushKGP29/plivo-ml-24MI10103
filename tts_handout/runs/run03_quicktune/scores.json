@@ -1,0 +1,106 @@
+[
+  {
+    "step": 1,
+    "label": "best_001",
+    "fitness": 0.65221,
+    "timestamp": "2026-07-15T15:08:25.484271",
+    "breakdown": {
+      "fitness": 0.65221,
+      "sim_to_target": 0.6084,
+      "self_consistency": 0.87624,
+      "artifact_penalty": 0.0,
+      "intelligibility_risk": 0.0
+    }
+  },
+  {
+    "step": 2,
+    "label": "best_002",
+    "fitness": 0.65697,
+    "timestamp": "2026-07-15T15:08:31.897047",
+    "breakdown": {
+      "fitness": 0.65697,
+      "sim_to_target": 0.61345,
+      "self_consistency": 0.87032,
+      "artifact_penalty": 0.0,
+      "intelligibility_risk": 0.0
+    }
+  },
+  {
+    "step": 3,
+    "label": "best_003",
+    "fitness": 0.6586,
+    "timestamp": "2026-07-15T15:08:38.349626",
+    "breakdown": {
+      "fitness": 0.6586,
+      "sim_to_target": 0.61514,
+      "self_consistency": 0.86926,
+      "artifact_penalty": 0.0,
+      "intelligibility_risk": 0.0
+    }
+  },
+  {
+    "step": 4,
+    "label": "best_004",
+    "fitness": 0.66368,
+    "timestamp": "2026-07-15T15:08:44.204425",
+    "breakdown": {
+      "fitness": 0.66368,
+      "sim_to_target": 0.62024,
+      "self_consistency": 0.86883,
+      "artifact_penalty": 0.0,
+      "intelligibility_risk": 0.0
+    }
+  },
+  {
+    "step": 6,
+    "label": "best_006",
+    "fitness": 0.66461,
+    "timestamp": "2026-07-15T15:09:03.784138",
+    "breakdown": {
+      "fitness": 0.66461,
+      "sim_to_target": 0.62026,
+      "self_consistency": 0.88701,
+      "artifact_penalty": 0.0,
+      "intelligibility_risk": 0.0
+    }
+  },
+  {
+    "step": 9,
+    "label": "best_009",
+    "fitness": 0.66466,
+    "timestamp": "2026-07-15T15:10:02.380768",
+    "breakdown": {
+      "fitness": 0.66466,
+      "sim_to_target": 0.62014,
+      "self_consistency": 0.89049,
+      "artifact_penalty": 0.0,
+      "intelligibility_risk": 0.0
+    }
+  },
+  {
+    "step": 10,
+    "label": "best_010",
+    "fitness": 0.66657,
+    "timestamp": "2026-07-15T15:10:35.788350",
+    "breakdown": {
+      "fitness": 0.66657,
+      "sim_to_target": 0.62225,
+      "self_consistency": 0.88637,
+      "artifact_penalty": 0.0,
+      "intelligibility_risk": 0.0
+    }
+  },
+  {
+    "step": 10,
+    "label": "listen_010",
+    "fitness": 0.66657,
+    "timestamp": "2026-07-15T15:10:38.052937",
+    "breakdown": {
+      "fitness": 0.66657,
+      "sim_to_target": 0.62225,
+      "self_consistency": 0.88637,
+      "artifact_penalty": 0.0,
+      "intelligibility_risk": 0.0
+    }
+  }
+]

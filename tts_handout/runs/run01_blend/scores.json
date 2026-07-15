@@ -1,0 +1,15 @@
+[
+  {
+    "step": 0,
+    "label": "best_blend",
+    "fitness": 0.7399,
+    "timestamp": "2026-07-15T14:36:47.881563",
+    "breakdown": {
+      "fitness": 0.7399,
+      "sim_to_target": 0.60652,
+      "self_consistency": 0.88915,
+      "artifact_penalty": 0.0,
+      "intelligibility_risk": 0.0
+    }
+  }
+]

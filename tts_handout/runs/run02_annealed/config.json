@@ -1,0 +1,20 @@
+{
+  "strategy": "annealed",
+  "start": "blend_best.pt",
+  "iters": 200,
+  "step": 0.04,
+  "restarts": 2,
+  "eval_texts": [
+    "Please confirm your order number after the beep.",
+    "The total for this month comes to one thousand two hundred and forty five rupees.",
+    "I will call you back tomorrow at three thirty."
+  ],
+  "active_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ]
+}

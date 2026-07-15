@@ -1,0 +1,28 @@
+{
+  "strategy": "convex_blend",
+  "top_k": 6,
+  "samples": 120,
+  "use_grid": false,
+  "top_voices": [
+    "jf_tebukuro",
+    "hf_beta",
+    "bf_lily",
+    "if_sara",
+    "pf_dora",
+    "af_aoede"
+  ],
+  "best_weights": [
+    0.06390531454236756,
+    0.5184921591499945,
+    0.01681879016201395,
+    0.3227622442079564,
+    0.011635647508933976,
+    0.06638584442873358
+  ],
+  "best_fitness": 0.739896610379219,
+  "eval_texts": [
+    "Please confirm your order number after the beep.",
+    "The total for this month comes to one thousand two hundred and forty five rupees.",
+    "I will call you back tomorrow at three thirty."
+  ]
+}

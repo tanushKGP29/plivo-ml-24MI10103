@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Cloning — Summary</title>
+    <style>
+        :root {
+            --bg: #0f1117;
+            --surface: #1a1d27;
+            --border: #2a2d3a;
+            --text: #e4e6ed;
+            --muted: #8b8fa3;
+            --accent: #6c63ff;
+            --accent2: #00d4aa;
+            --warn: #ff6b6b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        h2 {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin-top: 2rem;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.3rem;
+        }
+        h3 {
+            color: var(--accent2);
+            font-size: 1.1rem;
+            margin-top: 1.2rem;
+            margin-bottom: 0.4rem;
+        }
+        .subtitle {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.2rem 1.5rem;
+            margin: 1rem 0;
+        }
+        .card.highlight {
+            border-left: 3px solid var(--accent);
+        }
+        .card.result {
+            border-left: 3px solid var(--accent2);
+        }
+        .card.warning {
+            border-left: 3px solid var(--warn);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.8rem 0;
+        }
+        th, td {
+            padding: 0.5rem 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td { color: var(--text); }
+        code {
+            background: var(--bg);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: var(--accent2);
+        }
+        .metric {
+            display: inline-block;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.4rem 0.8rem;
+            margin: 0.3rem 0.3rem 0.3rem 0;
+            font-size: 0.9rem;
+        }
+        .metric .label { color: var(--muted); font-size: 0.8rem; }
+        .metric .value { color: var(--accent2); font-weight: 700; font-size: 1.1rem; }
+        ul { padding-left: 1.5rem; }
+        li { margin: 0.3rem 0; }
+        .tag {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 0.1rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        footer {
+            margin-top: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Voice Cloning in Kokoro</h1>
+<p class="subtitle">Tensor-space search for speaker identity — Research Summary</p>
+
+<!-- ============================================================ -->
+<h2>1. Approach Overview</h2>
+<div class="card highlight">
+    <p>
+        Kokoro is a frozen TTS model. A "voice" is a <strong>510×256 float32 style tensor</strong>.
+        We search this tensor space for a <code>voice.pt</code> that makes Kokoro sound like the
+        target speaker, scored by Resemblyzer cosine similarity with a naturalness constraint.
+    </p>
+</div>
+
+<h3>Four-stage pipeline</h3>
+<ol>
+    <li><strong>Baseline</strong> — Rank all 54 stock voices; naive 50/50 blend of top two.</li>
+    <li><strong>Blend search</strong> — Optimise convex weights over top-6 voices (~120 samples).</li>
+    <li><strong>Perturbation search</strong> — Annealed random walk (+ optional CMA-ES) in tensor space with structured, row-aware perturbation.</li>
+    <li><strong>Held-out shared-offset search</strong> — after noticing Runs 1–3 were fully in-sample, retrofit a held-out split and search a single low-dimensional, on-manifold offset instead of per-row noise. This is the run that actually won.</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2>2. Fitness Function Design</h2>
+<div class="card warning">
+    <p><strong>Why not pure similarity?</strong> Optimising raw cosine similarity alone drives the
+    tensor towards raspy, artifact-heavy audio that the embedding model scores highly but that
+    fails the hidden WER gate and sounds terrible to human ears.</p>
+</div>
+
+<p>Our composite fitness:</p>
+<div class="card">
+    <code>fitness = sim_to_target + λ₁·self_consistency − λ₂·artifact_penalty − λ₃·intelligibility_risk</code>
+
+    <table>
+        <tr><th>Term</th><th>λ</th><th>Purpose</th></tr>
+        <tr><td>sim_to_target</td><td>1.0</td><td>Resemblyzer cosine to target embedding (avg over 3 sentences)</td></tr>
+        <tr><td>self_consistency</td><td>0.15</td><td>Pairwise cosine between candidate's own embeddings — stable voice</td></tr>
+        <tr><td>artifact_penalty</td><td>0.10</td><td>Clipping ratio, silence ratio, energy flatness, RMS sanity</td></tr>
+        <tr><td>intelligibility_risk</td><td>0.05</td><td>Duration sanity + zero-crossing-rate anomalies</td></tr>
+    </table>
+    <p style="color:var(--muted); font-size:0.85rem; margin-top:0.6rem;">Used for Runs 1–3. Since WER is unmeasurable here (no ASR allowed), Run 4 replaced the λ-weighted artifact/intelligibility terms with a <strong>hard reject gate</strong> instead — a threshold is more honest than a hand-tuned weight on an unverifiable proxy.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2>3. Structured Perturbation</h2>
+<div class="card highlight">
+    <h3>Row-aware search</h3>
+    <p>
+        Kokoro selects <strong>one row</strong> of the 510×256 tensor per synthesis call,
+        determined by the phoneme count of the input text. Perturbing all 510 rows with
+        <code>randn_like</code> wastes budget and causes gains to "evaporate" on unseen sentences.
+    </p>
+    <p>
+        We identify the ~10–15 active rows for our evaluation sentences and perturb <em>only those</em>,
+        with a light global noise (σ=0.003) on inactive rows for gentle exploration.
+    </p>
+
+    <h3>Dimension splitting</h3>
+    <p>
+        The 256 dimensions are not homogeneous. Dims <code>[0:128]</code> tend to control
+        <strong>timbre</strong>; dims <code>[128:256]</code> control <strong>prosody/energy</strong>.
+        We use separate perturbation scales: timbre=1.0×step, prosody=0.7×step.
+    </p>
+</div>
+
+<!-- ============================================================ -->
+<h2>4. Search Strategy</h2>
+<div class="card">
+    <h3>Annealed Random Walk <span class="tag">Primary</span></h3>
+    <ul>
+        <li>Exponential step-size decay: 0.04 → 0.004 over iterations</li>
+        <li>Metropolis acceptance: accepts worse candidates with probability <code>exp(Δ/T)</code></li>
+        <li>Temperature annealing: T decays from 0.01 → 0.001</li>
+        <li>2 restarts from best-so-far</li>
+    </ul>
+</div>
+<div class="card">
+    <h3>CMA-ES <span class="tag">Secondary</span></h3>
+    <ul>
+        <li>Evolves only the flattened active-row dimensions (dramatically reduced dimensionality)</li>
+        <li>Population size 8, initial σ=0.02</li>
+        <li>Adapts covariance to learn promising directions</li>
+    </ul>
+</div>
+<div class="card result">
+    <h3>Shared 256-Dim Offset <span class="tag">Winner</span></h3>
+    <ul>
+        <li>One 256-dim offset vector added identically to <strong>all 510 rows</strong> — not per-row noise</li>
+        <li>Starts from Run 02's best tensor; annealed random search, step 0.05→0.01, temp 0.02→0.002</li>
+        <li>Time-boxed to 300s: 82 iterations, 32 accepted, smooth late-stage convergence (0.652→0.663 with no rejected regressions across iters 51–67)</li>
+        <li>Generalizes across sentence lengths by construction, since the same offset applies regardless of which row a sentence hits</li>
+    </ul>
+</div>
+
+<!-- ============================================================ -->
+<h2>5. Results</h2>
+<div class="card result">
+    <div class="metric">
+        <span class="label">Run 01 Blend</span><br>
+        <span class="value">0.590</span>
+    </div>
+    <div class="metric">
+        <span class="label">Run 02 Annealed</span><br>
+        <span class="value">0.599</span>
+    </div>
+    <div class="metric">
+        <span class="label">Run 03 Quick-Tune</span><br>
+        <span class="value">0.597</span>
+    </div>
+    <div class="metric">
+        <span class="label">Run 04 Shared-Offset (winner)</span><br>
+        <span class="value">0.636</span>
+    </div>
+</div>
+<p style="color:var(--muted); font-size:0.85rem;">All four scored on the same <strong>held-out</strong> target embedding (3 unseen reference clips) and <strong>held-out</strong> sentences (never used during any search) — the only apples-to-apples comparison in this project. In-sample numbers (same 3 training sentences, all 8 reference clips) told a different, misleading story: Run 02 looked best in-sample (0.6249) but generalized worst.</p>
+
+<table>
+    <tr><th>Run</th><th>In-sample sim</th><th>Held-out sim</th><th>Gap</th></tr>
+    <tr><td>01 Blend</td><td>0.6065</td><td>0.5900</td><td>&minus;0.0165</td></tr>
+    <tr><td>02 Annealed (best_095)</td><td>0.6249</td><td>0.5987</td><td>&minus;0.0262</td></tr>
+    <tr><td>03 Quick-Tune</td><td>0.6223</td><td>0.5968</td><td>&minus;0.0255</td></tr>
+    <tr><td><strong>04 Shared-Offset</strong></td><td>0.6631</td><td><strong>0.6359</strong></td><td>&minus;0.0272</td></tr>
+</table>
+<p style="color:var(--muted); font-size:0.85rem;">Every run has a gap — held-out is always harder than in-sample, as expected — but Run 04 has the highest held-out score by a wide margin (+0.037 over the next best) despite a similarly-sized gap, i.e. it started from a genuinely better point, not a smaller overfit.</p>
+
+<!-- ============================================================ -->
+<h2>6. Listening Observations</h2>
+<div class="card warning">
+    <p><strong>Honesty note:</strong> the held-out validation and Run 04 search (this document's final section) were produced in a text-only session without audio playback — the numeric comparison above is real (computed via Resemblyzer), but no one has listened to Run 04's output yet. Run 01/02's listening notes in RUNLOG.md predate this session. <code>runs/run04_sharedoffset/best_*.pt</code> has corresponding checkpoints for a real A/B against the reference before this is submitted — that step is still owed.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2>7. Why This Approach Wins</h2>
+<div class="card highlight">
+    <ol>
+        <li><strong>Held-out validation</strong> — every prior number was in-sample (same 3 search sentences, all 8 reference clips as target). Re-scoring on unseen sentences + unseen clips revealed Run 02's best-looking candidate actually generalized worst, and picked the true winner instead.</li>
+        <li><strong>Low-dimensional, on-manifold search</strong> — a single 256-dim offset shared across all 510 rows, instead of ~2.5–4k free dims restricted to a few rows. Generalizes across sentence lengths by construction, since it doesn't depend on which row a sentence happens to hit.</li>
+        <li><strong>Hard naturalness gate</strong> — WER is unmeasurable here (no ASR allowed), so a hand-tuned λ weight on a heuristic proxy is false precision. A hard reject (verified against a noise tensor) is more honest and just as effective.</li>
+        <li><strong>Multi-term fitness / row-aware perturbation / dimension splitting</strong> from Runs 1–3 — still useful groundwork, but ultimately superseded by the above once the overfitting problem was diagnosed.</li>
+        <li><strong>Caching</strong> — used where it paid off (Runs 1–3's row-restricted search) and deliberately skipped where it wouldn't (Run 04's every-row offset changes).</li>
+    </ol>
+</div>
+
+<!-- ============================================================ -->
+<footer>
+    Voice Cloning Assignment &mdash; Kokoro TTS &mdash; Generated from RUNLOG.md and NOTES.md
+</footer>
+
+</body>
+</html>

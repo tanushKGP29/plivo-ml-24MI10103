@@ -1,0 +1,101 @@
+[
+  {
+    "iter": 0,
+    "label": "start",
+    "sim_to_target": 0.60607,
+    "self_consistency": 0.87728,
+    "artifact_penalty": 0.0,
+    "intelligibility_risk": 0.0,
+    "gate_passed": true
+  },
+  {
+    "iter": 1,
+    "label": "best_001",
+    "sim_to_target": 0.60959,
+    "self_consistency": 0.89562,
+    "artifact_penalty": 0.0,
+    "intelligibility_risk": 0.0,
+    "gate_passed": true
+  },
+  {
+    "iter": 8,
+    "label": "best_006",
+    "sim_to_target": 0.62252,
+    "self_consistency": 0.9155,
+    "artifact_penalty": 0.0,
+    "intelligibility_risk": 0.0,
+    "gate_passed": true
+  },
+  {
+    "iter": 29,
+    "label": "best_021",
+    "sim_to_target": 0.62443,
+    "self_consistency": 0.8956,
+    "artifact_penalty": 0.0,
+    "intelligibility_risk": 0.0,
+    "gate_passed": true
+  },
+  {
+    "iter": 30,
+    "label": "best_022",
+    "sim_to_target": 0.63036,
+    "self_consistency": 0.89008,
+    "artifact_penalty": 0.0,
+    "intelligibility_risk": 0.0,
+    "gate_passed": true
+  },
+  {
+    "iter": 31,
+    "label": "best_023",
+    "sim_to_target": 0.63209,
+    "self_consistency": 0.89023,
+    "artifact_penalty": 0.0,
+    "intelligibility_risk": 0.0,
+    "gate_passed": true
+  },
+  {
+    "iter": 32,
+    "label": "best_024",
+    "sim_to_target": 0.64445,
+    "self_consistency": 0.90327,
+    "artifact_penalty": 0.0,
+    "intelligibility_risk": 0.0,
+    "gate_passed": true
+  },
+  {
+    "iter": 38,
+    "label": "best_028",
+    "sim_to_target": 0.6485,
+    "self_consistency": 0.90929,
+    "artifact_penalty": 0.0,
+    "intelligibility_risk": 0.0,
+    "gate_passed": true
+  },
+  {
+    "iter": 51,
+    "label": "best_029",
+    "sim_to_target": 0.65157,
+    "self_consistency": 0.90316,
+    "artifact_penalty": 0.0,
+    "intelligibility_risk": 0.0,
+    "gate_passed": true
+  },
+  {
+    "iter": 61,
+    "label": "best_030",
+    "sim_to_target": 0.6573,
+    "self_consistency": 0.91861,
+    "artifact_penalty": 0.0,
+    "intelligibility_risk": 0.0,
+    "gate_passed": true
+  },
+  {
+    "iter": 67,
+    "label": "best_032",
+    "sim_to_target": 0.66314,
+    "self_consistency": 0.92493,
+    "artifact_penalty": 0.0,
+    "intelligibility_risk": 0.0,
+    "gate_passed": true
+  }
+]
